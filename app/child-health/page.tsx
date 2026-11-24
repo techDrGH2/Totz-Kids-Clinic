@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { AppointmentCTA } from "@/components/AppointmentCTA";
 import { BookAppointmentButton } from "@/components/AppointmentBooking";
@@ -35,7 +35,7 @@ const pageFaqs = faqs.filter((item) =>
 export const metadata: Metadata = pageMetadata({
   title: "Child Health Care in Hyderabad",
   description:
-    "Child health checkups, illness consultations and growth reviews at Tiny Totz Kids Clinic in Hyderabad with Dr. Shilpa Reddy T.",
+    "Child health checkups, illness consultations and growth reviews at Tiny Totz Kids Clinic in Hyderabad with Dr. Shilpa Reddy Tummala.",
   path: "/child-health",
 });
 
@@ -100,7 +100,7 @@ export default function ChildHealthPage() {
           <aside className="h-fit border border-line bg-sand p-5">
             <h2 className="font-serif text-2xl text-navy">Clinic hours</h2>
             <p className="mt-3 text-sm leading-6">
-              {clinic.hours.summary}. Sunday is closed. {clinic.hours.note}
+              {clinic.hours.summary}. {clinic.hours.sunday}. {clinic.hours.note}
             </p>
             <p className="mt-4 text-sm leading-6">
               {addressInline()}. Call {clinic.phoneDisplay}.
