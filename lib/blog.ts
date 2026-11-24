@@ -1,4 +1,7 @@
 import { addressInline, clinic } from "@/lib/clinic";
+import { decemberPosts } from "@/lib/blog-posts-december";
+import { novemberPosts } from "@/lib/blog-posts-november";
+import { octoberPosts } from "@/lib/blog-posts-october";
 
 export type BlogCategory =
   | "Newborn Care"
@@ -64,7 +67,7 @@ export function postWordCount(post: BlogPost) {
   return wordsIn(post);
 }
 
-export const posts: BlogPost[] = [
+const septemberPosts: BlogPost[] = [
   {
     slug: "preparing-for-a-newborn-paediatric-visit",
     title: "How to prepare for your newborn’s paediatric visit",
@@ -73,8 +76,8 @@ export const posts: BlogPost[] = [
     category: "Newborn Care",
     author: "Tiny Totz Kids Clinic",
     medicalReview: null,
-    publishedOn: "2026-09-24",
-    updatedOn: "2026-09-26",
+    publishedOn: "2026-09-05",
+    updatedOn: "2026-09-05",
     image: {
       src: "/images/clinic/newborn-care-paediatrician-hyderabad.webp",
       alt: "Newborn care consultation at Tiny Totz Kids Clinic in Hyderabad",
@@ -245,8 +248,8 @@ export const posts: BlogPost[] = [
     category: "Vaccination",
     author: "Tiny Totz Kids Clinic",
     medicalReview: null,
-    publishedOn: "2026-09-24",
-    updatedOn: "2026-09-26",
+    publishedOn: "2026-09-10",
+    updatedOn: "2026-09-10",
     image: {
       src: "/images/services/child-vaccination-hyderabad.webp",
       alt: "Child vaccination visit with a paediatrician at Tiny Totz Kids Clinic in Hyderabad",
@@ -404,8 +407,8 @@ export const posts: BlogPost[] = [
     category: "Child Nutrition",
     author: "Tiny Totz Kids Clinic",
     medicalReview: null,
-    publishedOn: "2026-09-24",
-    updatedOn: "2026-09-26",
+    publishedOn: "2026-09-15",
+    updatedOn: "2026-09-15",
     image: {
       src: "/images/clinic/paediatric-consultation-room-hyderabad.webp",
       alt: "Paediatric consultation room at Tiny Totz Kids Clinic in Hyderabad",
@@ -560,8 +563,8 @@ export const posts: BlogPost[] = [
     category: "Parenting Guidance",
     author: "Tiny Totz Kids Clinic",
     medicalReview: null,
-    publishedOn: "2026-09-24",
-    updatedOn: "2026-09-26",
+    publishedOn: "2026-09-20",
+    updatedOn: "2026-09-20",
     image: {
       src: "/images/clinic/clinic-exterior.webp",
       alt: "Tiny Totz Kids Clinic in Hyderabad",
@@ -713,6 +716,15 @@ export const posts: BlogPost[] = [
     ],
   },
 ];
+
+export const posts: BlogPost[] = [
+  ...([
+    ...decemberPosts,
+    ...novemberPosts,
+    ...octoberPosts,
+    ...septemberPosts,
+  ] as BlogPost[]),
+].sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
 
 export function getPost(slug: string) {
   return posts.find((post) => post.slug === slug);

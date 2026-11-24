@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Parent Guides from the Clinic",
   description:
-    "Educational articles for parents from Tiny Totz Kids Clinic on newborn visits, vaccination questions, growth and well-child checkups.",
+    "Educational articles for parents from Tiny Totz Kids Clinic on newborn care, vaccination, illness, nutrition, sleep, and well-child visits in Hyderabad.",
   path: "/blog",
 });
 
