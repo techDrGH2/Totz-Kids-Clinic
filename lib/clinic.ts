@@ -110,7 +110,12 @@ export const clinic = {
   googleReviewsUrl:
     "https://www.google.com/search?q=Tiny+Totz+Kids+Clinic+Hyderabad+reviews",
   /** Add profile URLs only after the clinic confirms them. */
-  socialLinks: [] as { label: string; href: string }[],
+  socialLinks: [
+    {
+      label: "YouTube",
+      href: "https://www.youtube.com/@kidsdoctorshilpa",
+    },
+  ] as { label: string; href: string }[],
 } as const;
 
 export const trustStats = [
