@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Gallery } from "@/components/Gallery";
-import { YouTubeGallery } from "@/components/YouTubeGallery";
+import { YouTubeGallerySection } from "@/components/YouTubeGallerySection";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,7 +25,7 @@ export default function GalleryPage() {
         </div>
       </header>
       <Gallery showHeading={false} />
-      <YouTubeGallery />
+      <YouTubeGallerySection />
     </>
   );
 }

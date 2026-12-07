@@ -15,8 +15,8 @@ import {
   youtubeChannel,
   youtubeEmbedUrl,
   youtubeThumbUrl,
-  youtubeVideos,
   youtubeWatchUrl,
+  type YoutubeVideo,
 } from "@/lib/youtube";
 
 function motionBehavior(): ScrollBehavior {
@@ -26,7 +26,7 @@ function motionBehavior(): ScrollBehavior {
     : "smooth";
 }
 
-export function YouTubeGallery() {
+export function YouTubeGallery({ videos }: { videos: YoutubeVideo[] }) {
   const scrollerRef = useRef<HTMLUListElement>(null);
   const scrollerId = useId();
   const [active, setActive] = useState(0);
@@ -155,12 +155,12 @@ export function YouTubeGallery() {
             role="group"
             aria-label="Choose a video"
           >
-            {youtubeVideos.map((video, index) => (
+            {videos.map((video, index) => (
               <button
                 key={video.id}
                 type="button"
                 className="grid h-11 w-5 shrink-0 place-items-center"
-                aria-label={`Show video ${index + 1} of ${youtubeVideos.length}, ${video.label}`}
+                aria-label={`Show video ${index + 1} of ${videos.length}, ${video.label}`}
                 aria-current={active === index ? "true" : undefined}
                 onClick={() => scrollToIndex(index)}
               >
@@ -189,7 +189,7 @@ export function YouTubeGallery() {
           aria-label="YouTube parent education videos"
           className="relative mt-8 flex w-full min-w-0 snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth overscroll-x-contain motion-reduce:scroll-auto [-ms-overflow-style:none] [scrollbar-width:none] md:mt-10 [&::-webkit-scrollbar]:hidden"
         >
-          {youtubeVideos.map((video, index) => {
+          {videos.map((video, index) => {
             const playing = playingId === video.id;
             return (
               <li
@@ -197,7 +197,7 @@ export function YouTubeGallery() {
                 data-card
                 className="flex shrink-0 snap-start basis-[88%] sm:basis-[72%] md:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
                 aria-roledescription="slide"
-                aria-label={`${index + 1} of ${youtubeVideos.length}`}
+                aria-label={`${index + 1} of ${videos.length}`}
               >
                 <article className="flex h-full w-full min-w-0 flex-col">
                   <div className="relative">

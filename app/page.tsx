@@ -14,7 +14,7 @@ import { ServicesGrid } from "@/components/ServicesGrid";
 import { Testimonials } from "@/components/Testimonials";
 import { TrustStats } from "@/components/TrustStats";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
-import { YouTubeGallery } from "@/components/YouTubeGallery";
+import { YouTubeGallerySection } from "@/components/YouTubeGallerySection";
 import { btnNavy } from "@/components/TrackedLink";
 import { addressInline, clinic } from "@/lib/clinic";
 import { doctor } from "@/lib/doctor";
@@ -274,7 +274,7 @@ export default function HomePage() {
       </section>
 
       <Testimonials />
-      <YouTubeGallery />
+      <YouTubeGallerySection />
       <FAQ
         items={homeFaqs()}
         intro="Short answers to the questions parents ask before they call. More are on the FAQ page."
