@@ -1,12 +1,13 @@
 ﻿import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Gallery } from "@/components/Gallery";
+import { YouTubeGallerySection } from "@/components/YouTubeGallerySection";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Clinic Gallery",
   description:
-    "Photographs of Dr. Shilpa Reddy Tummala and Tiny Totz Kids Clinic in Hyderabad will be published here. Placeholders mark where each real image belongs.",
+    "Photographs of Dr. Shilpa Reddy Tummala and Tiny Totz Kids Clinic in Hyderabad, plus parent-education videos from the clinic YouTube channel.",
   path: "/gallery",
 });
 
@@ -24,6 +25,7 @@ export default function GalleryPage() {
         </div>
       </header>
       <Gallery showHeading={false} />
+      <YouTubeGallerySection />
     </>
   );
 }
